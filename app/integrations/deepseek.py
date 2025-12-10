@@ -14,7 +14,16 @@ class DeepSeekLLM:
         """
         Adapta a chamada de string única do LangChain para o formato de mensagens da API.
         """
-        messages = [{"role": "user", "content": prompt}]
+        # --- CORREÇÃO: Garante que o prompt seja convertido para string pura ---
+        if hasattr(prompt, "to_string"):
+            prompt_text = prompt.to_string()
+        elif not isinstance(prompt, str):
+            prompt_text = str(prompt)
+        else:
+            prompt_text = prompt
+        # ---------------------------------------------------------------------
+
+        messages = [{"role": "user", "content": prompt_text}]
 
         return chat(
             messages=messages,

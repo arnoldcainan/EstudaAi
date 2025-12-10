@@ -99,3 +99,29 @@ class Questao(database.Model):
             return []
         except ValueError:
             return []
+
+###lang para perguntas
+
+class InteracaoIA(database.Model):
+    __tablename__ = 'interacoes_ia'
+
+    id = database.Column(database.Integer, primary_key=True)
+    estudo_id = database.Column(database.Integer, database.ForeignKey('estudos.id'), nullable=False)
+
+    pergunta = database.Column(database.Text, nullable=False)
+    resposta = database.Column(database.Text, nullable=False)
+    data_criacao = database.Column(database.DateTime, default=now_brazil)
+
+    # Relacionamento reverso para facilitar acesso: estudo.interacoes
+    estudo_rel = database.relationship("Estudo", backref=database.backref("interacoes", lazy='dynamic',
+                                                                          cascade="all, delete-orphan"))
+
+    @property
+    def html_formatado(self):
+        """Converte quebras de linha em <br> para exibir no HTML"""
+        return self.resposta.replace('\n', '<br>')
+
+
+
+
+

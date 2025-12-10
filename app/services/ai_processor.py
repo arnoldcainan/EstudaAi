@@ -7,6 +7,20 @@ from pydantic import BaseModel, Field
 from langchain_core.output_parsers import PydanticOutputParser
 from app.integrations.deepseek import DeepSeekLLM
 
+# --- IMPORTANTE: Usamos Google APENAS para vetores (Super leve) ---
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+from langchain_community.vectorstores import FAISS
+# Tenta importar do caminho antigo ou novo
+try:
+    from langchain.chains import create_retrieval_chain
+except ImportError:
+    from langchain.chains.retrieval import create_retrieval_chain
+
+from langchain.chains.combine_documents import create_stuff_documents_chain
+from langchain_core.prompts import ChatPromptTemplate
+
+
 
 class Questao(BaseModel):
     """Modelo Pydantic para uma única questão de múltipla escolha."""
@@ -87,4 +101,52 @@ def process_study_material(file_path: str, titulo: Optional[str] = "Estudo Gerad
         return {"status": "failed", "error": f"Erro de validação: {e}"}
     except Exception as e:
         return {"status": "failed", "error": f"Erro de Processamento de IA: {e}"}
+
+
+def responder_duvida_estudo(caminho_arquivo: str, pergunta: str) -> str:
+    try:
+        # 1. Carregar
+        loader = None
+        if caminho_arquivo.endswith('.pdf'):
+            loader = PyPDFLoader(caminho_arquivo)
+        elif caminho_arquivo.endswith('.txt'):
+            loader = TextLoader(caminho_arquivo, encoding='utf-8')
+
+        if not loader: return "Formato inválido."
+
+        docs = loader.load()
+        text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
+        documents = text_splitter.split_documents(docs)
+
+        # 2. Embeddings (AQUI ESTÁ O SEGREDO DA LEVEZA)
+        # Usamos a API do Google. Não gasta sua RAM. Não gasta sua CPU.
+        embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+
+        vector = FAISS.from_documents(documents, embeddings)
+
+        # 3. LLM (O Cérebro)
+        # Mantendo sua preferência pelo DeepSeek para a resposta
+        llm = DeepSeekLLM()
+
+        # SE quiser trocar tudo para Google, descomente abaixo e comente o de cima:
+        # llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0.3)
+
+        # 4. Prompt
+        # 4. Prompt (Usando PromptTemplate para garantir que seja String)
+        prompt = PromptTemplate.from_template("""
+                Você é um tutor do EstudaAi. Responda com base no contexto:
+                <contexto>{context}</contexto>
+                Pergunta: {input}
+                """)
+
+        # 5. Executar
+        document_chain = create_stuff_documents_chain(llm, prompt)
+        retriever = vector.as_retriever()
+        chain = create_retrieval_chain(retriever, document_chain)
+
+        res = chain.invoke({"input": pergunta})
+        return res['answer']
+
+    except Exception as e:
+        return f"Erro na IA: {str(e)}"
 
