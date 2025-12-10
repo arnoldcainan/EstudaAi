@@ -1,7 +1,7 @@
 from flask import render_template, redirect, url_for, flash, request,jsonify, abort
 from flask_login import login_required, current_user
 from app import app, database, bcrypt
-from app.models import Usuario
+from app.models import Usuario, Estudo, InteracaoIA
 from app.forms import FormCriarUsuario, FormEditarUsuario
 from app.decorators import admin_required
 from werkzeug.utils import secure_filename
@@ -9,14 +9,22 @@ from werkzeug.utils import secure_filename
 from app.services.ai_health import deepseek_healthcheck
 import os
 
+
 @app.route('/admin', methods=['GET'])
 @login_required
 @admin_required
 def admin_dashboard():
     total_usuarios = Usuario.query.count()
 
+    # --- NOVO: Estatísticas para o Dashboard ---
+    total_estudos = Estudo.query.count()
+    total_interacoes = InteracaoIA.query.count()
+    # -------------------------------------------
+
     return render_template('admin/admin_dashboard.html',
                            total_usuarios=total_usuarios,
+                           total_estudos=total_estudos,  # Passando para o template
+                           total_interacoes=total_interacoes,  # Passando para o template
                            ai_selftest_enabled=app.config.get('ENABLE_AI_SELFTEST', False))
 
 @app.route("/create_user", methods=['GET', 'POST'])
@@ -142,3 +150,40 @@ def ai_selftest():
     return jsonify(result), 200
 
 
+# --- NOVAS ROTAS PARA MONITORAMENTO DE ESTUDOS ---
+
+@app.route('/admin/estudos', methods=['GET'])
+@login_required
+@admin_required
+def admin_listar_estudos():
+    # Filtros opcionais
+    usuario_id = request.args.get('user_id', type=int)
+
+    query = Estudo.query.order_by(Estudo.data_criacao.desc())
+
+    if usuario_id:
+        query = query.filter_by(user_id=usuario_id)
+
+    estudos = query.limit(100).all()  # Limitando a 100 para não pesar
+
+    return render_template('admin/admin_listar_estudos.html', estudos=estudos)
+
+
+@app.route('/admin/estudo/<int:estudo_id>', methods=['GET'])
+@login_required
+@admin_required
+def admin_visualizar_estudo(estudo_id):
+    estudo = Estudo.query.get_or_404(estudo_id)
+    usuario = Usuario.query.get(estudo.user_id)
+
+    # Carrega interações (chat)
+    interacoes = estudo.interacoes.order_by(InteracaoIA.data_criacao.asc()).all()
+
+    # Carrega questões
+    questoes = estudo.questoes.all()
+
+    return render_template('admin/admin_visualizar_estudo.html',
+                           estudo=estudo,
+                           usuario=usuario,
+                           interacoes=interacoes,
+                           questoes=questoes)

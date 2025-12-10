@@ -22,7 +22,26 @@
 
       </div>
     </div>
-
+    <div class="col-md-4">
+          <div class="card text-white bg-success mb-3 d-flex flex-column h-100 shadow-sm">
+            <div class="card-header"><i class="bi bi-book-half"></i> Monitoramento</div>
+            <div class="card-body d-flex flex-column flex-grow-1">
+              <div class="d-flex justify-content-between">
+                  <div>
+                      <h2 class="card-title">{{ total_estudos }}</h2>
+                      <p class="card-text small">Estudos Gerados</p>
+                  </div>
+                  <div class="text-end">
+                      <h2 class="card-title">{{ total_interacoes }}</h2>
+                      <p class="card-text small">Mensagens trocadas</p>
+                  </div>
+              </div>
+              <div class="mt-auto">
+                <a href="{{ url_for('admin_listar_estudos') }}" class="btn btn-light w-100">Ver Todos os Estudos</a>
+              </div>
+            </div>
+          </div>
+    </div>
     <!-- Card: Saúde da IA (DeepSeek) -->
     <div class="col-md-4">
       <div class="card bg-light mb-3 d-flex flex-column h-100 shadow-sm">
