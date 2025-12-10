@@ -10,89 +10,58 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
 
 <style>
   :root {
-      /* NOVA PALETA: AZUL PROFUNDO E ROXO VIBRANTE (Com Acabamento Ciano) */
-      --primary-color: #3f51b5; /* Indigo/Azul Profundo Base */
+      /* PALETA DE CORES */
+      --primary-color: #3f51b5; /* Indigo */
       --primary-dark: #303f9f;
       --primary-light: #7986cb;
 
-      --secondary-color: #7c4dff; /* Roxo Vibrante */
+      --secondary-color: #7c4dff; /* Roxo */
       --secondary-dark: #653ecc;
       --secondary-light: #b388ff;
 
-      --accent-color: #00bcd4; /* Ciano Elétrico (Destaque AI) */
+      --accent-color: #00bcd4; /* Ciano */
       --accent-dark: #0097a7;
       --accent-light: #4dd0e1;
 
-      /* Neutral Colors */
+      /* Cores Especiais para o Tutor AI */
+      --tutor-color: #e91e63; /* Rosa/Pink */
+      --tutor-light: #f48fb1;
+
+      /* Neutros */
       --dark-color: #2d3436;
       --dark-light: #636e72;
       --light-color: #ddd;
-      --light-dark: #b2bec3;
       --white: #ffffff;
-      --black: #000000;
 
-      /* Text Colors */
-      --text-primary: #2d3436;
-      --text-secondary: #636e72;
-      --text-light: #b2bec3;
-      --text-white: #ffffff;
+      /* Gradientes */
+      --bg-gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
 
-      /* Background Colors - Clean Look: bg-secondary agora é branco */
-      --bg-primary: #ffffff;
-      --bg-secondary: #ffffff;
-      --bg-dark: #2d3436;
-
-      /* Ajuste dos gradientes para a nova paleta */
-      --bg-gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); /* Indigo para Roxo */
-      --bg-gradient-secondary: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-light) 100%); /* Ciano para Roxo Claro */
-      --bg-gradient-dark: linear-gradient(135deg, var(--dark-color) 0%, var(--dark-light) 100%);
-
-      /* Shadows (Mantidos) */
-      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      /* Shadows & Radius */
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
       --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-      --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
-      --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
-
-      /* Border Radius (Mantidos) */
-      --radius-sm: 0.375rem;
-      --radius-md: 0.5rem;
       --radius-lg: 0.75rem;
-      --radius-xl: 1rem;
-      --radius-2xl: 1.5rem;
-      --radius-full: 9999px;
 
-      /* Transitions (Mantidos) */
-      --transition-fast: 0.15s ease-in-out;
-      --transition-normal: 0.3s ease-in-out;
-      --transition-slow: 0.5s ease-in-out;
-
-      /* Tipografia (Mantidos) */
-      --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-secondary: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      /* Tipografia */
+      --font-primary: 'Inter', sans-serif;
   }
 
-  /* Reset e Utilitários (Mantidos) */
-  * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-  }
+  /* Reset e Base */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
       font-family: var(--font-primary);
       line-height: 1.6;
-      color: var(--text-primary);
-      background-color: var(--bg-primary);
+      color: var(--dark-color);
+      background-color: var(--white);
       overflow-x: hidden;
   }
 
-  /* Seção Hero */
+  /* --- HERO SECTION --- */
   .hero-section {
       position: relative;
-      /* Remove height fixa no mobile para não cortar conteúdo */
-      min-height: 100vh;
-      padding-top: 80px; /* Espaço extra no topo */
+      min-height: 100vh; /* Garante altura total */
+      padding-top: 80px;
       padding-bottom: 60px;
       background: var(--bg-gradient-primary);
       display: flex;
@@ -102,11 +71,11 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
 
  .hero-title {
       font-weight: 800;
-      letter-spacing: -1px;
       color: var(--white);
-      /* Responsividade do Texto */
       font-size: 2.5rem;
+      letter-spacing: -1px;
   }
+
   .hero-subtitle {
       font-size: 1.1rem;
       color: rgba(255, 255, 255, 0.9);
@@ -114,63 +83,90 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
       font-weight: 300;
   }
 
-  /* MEDIA QUERIES (O Segredo do Mobile) */
+  /* Responsividade Hero */
   @media (min-width: 992px) {
-      .hero-title {
-          font-size: 3.5rem; /* Maior no Desktop */
-      }
-      .hero-subtitle {
-          font-size: 1.25rem;
-      }
+      .hero-title { font-size: 3.5rem; }
+      .hero-subtitle { font-size: 1.25rem; }
   }
 
   @media (max-width: 768px) {
-      .hero-section {
-          text-align: center; /* Centraliza tudo no celular */
-      }
-
-      .hero-title {
-          font-size: 2rem; /* Menor no celular para não estourar */
-      }
-
-      /* Ajuste dos botões no mobile */
-      .d-flex.gap-3 {
-          gap: 1rem !important;
-      }
-
-      .btn-lg {
-          width: 100%; /* Botões ocupam largura total no celular */
-          margin-bottom: 10px;
-      }
-
-      /* Ícone gigante */
-      .hero-icon-container {
-          margin-top: 3rem; /* Separa o ícone do texto no mobile */
-      }
+      .hero-section { text-align: center; }
+      .hero-title { font-size: 2rem; }
+      .d-flex.gap-3 { gap: 1rem !important; }
+      .btn-lg { width: 100%; margin-bottom: 10px; }
+      .hero-icon-container { margin-top: 3rem; }
   }
 
-  /* NOVO: Estilo para Cartões de Arquitetura (Substituindo os Programas) */
+  /* --- ESTILO UNIFICADO DOS CARDS (Features & Architecture) --- */
+  .feature-card,
   .architecture-card {
       padding: 30px;
       border-radius: var(--radius-lg);
-      background-color: var(--bg-primary);
-      border: 1px solid var(--light-dark); /* Borda sutil para definir o cartão */
+      background-color: var(--white);
+      border: 1px solid rgba(0,0,0,0.08); /* Borda muito sutil */
       box-shadow: var(--shadow-sm);
-      transition: var(--transition-normal);
+      transition: all 0.3s ease-in-out;
       height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start; /* Alinha conteúdo à esquerda */
   }
+
+  .feature-card:hover,
   .architecture-card:hover {
       border-color: var(--accent-color);
       box-shadow: var(--shadow-lg);
       transform: translateY(-5px);
   }
 
-  /* NOVO: Ajuste para Section Header para manter o alinhamento central */
+  /* Ícones com fundo suave (Bubble Effect) */
+  .icon-wrapper {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+  }
+
+  .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--dark-color);
+  }
+
+  .card-description {
+      font-size: 0.95rem;
+      color: var(--dark-light);
+      line-height: 1.6;
+      margin-bottom: 0;
+  }
+
+  /* Utilitários de Seção */
+  .section { padding: 80px 0; }
+
   .section-header {
       text-align: center;
       margin-bottom: 4rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
   }
 
+  .section-title {
+      font-weight: 800;
+      margin-bottom: 1rem;
+      font-size: 2.25rem;
+  }
+
+  .text-gradient {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+  }
 </style>
 {% endblock %}
 
@@ -180,7 +176,8 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
             <div class="floating-element" style="top: 10%; left: 5%;">...</div>
             <div class="container">
                 <div class="row align-items-center">
-                    <div class="col-lg-7 order-1 order-lg-1"> <div class="hero-content" data-aos="fade-right">
+                    <div class="col-lg-7 order-1 order-lg-1">
+                        <div class="hero-content" data-aos="fade-right">
                             <h1 class="hero-title mb-3">
                                 Domine Qualquer Assunto com <span class="text-warning">Inteligência Artificial</span>
                             </h1>
@@ -232,8 +229,7 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
                     </div>
                 </div>
             </div>
-        </section>
-
+    </section>
 
     <section id="features" class="section">
         <div class="container">
@@ -242,48 +238,65 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
                     O Ciclo do <span class="text-gradient">Aprendizado Acelerado</span>
                 </h2>
                 <p class="section-subtitle">
-                    Transforme documentos brutos em conhecimento fixado com nossas 3 principais ferramentas.
+                    Transforme documentos brutos em conhecimento fixado com nossas 4 ferramentas essenciais de IA.
                 </p>
             </div>
-            <div class="row g-4 justify-content-center">
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row g-4">
+
+                <div class="col-xl-3 col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
                     <div class="feature-card">
-                        <div class="feature-icon" style="background: var(--primary-light); color: var(--white);">
+                        <div class="icon-wrapper" style="background: rgba(63, 81, 181, 0.1); color: var(--primary-color);">
                             <i class="bi bi-file-earmark-text"></i>
                         </div>
-                        <h3 class="feature-title">1. Resumo Imediato</h3>
-                        <p class="feature-description">
-                            A IA usa **LangChain** para processar seu PDF e extrair os pontos cruciais do conteúdo.
+                        <h3 class="card-title">1. Resumo Imediato</h3>
+                        <p class="card-description">
+                            A IA usa <strong>LangChain</strong> para processar seu PDF e extrair os pontos cruciais do conteúdo automaticamente.
                         </p>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="col-xl-3 col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
                     <div class="feature-card">
-                        <div class="feature-icon" style="background: var(--secondary-light); color: var(--white);">
+                        <div class="icon-wrapper" style="background: rgba(124, 77, 255, 0.1); color: var(--secondary-color);">
                             <i class="bi bi-patch-question"></i>
                         </div>
-                        <h3 class="feature-title">2. Teste de Fixação (QCM)</h3>
-                        <p class="feature-description">
-                            Geração de **5 perguntas de múltipla escolha** personalizadas para testar sua compreensão do resumo.
+                        <h3 class="card-title">2. Teste de Fixação</h3>
+                        <p class="card-description">
+                            Geração de <strong>5 perguntas de múltipla escolha</strong> personalizadas para testar sua compreensão do resumo.
                         </p>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+
+                <div class="col-xl-3 col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
                     <div class="feature-card">
-                        <div class="feature-icon" style="background: var(--accent-light); color: var(--dark-color);">
-                            <i class="bi bi-chat-dots"></i>
+                        <div class="icon-wrapper" style="background: rgba(0, 188, 212, 0.1); color: var(--accent-dark);">
+                            <i class="bi bi-graph-up-arrow"></i>
                         </div>
-                        <h3 class="feature-title">3. Feedback Focado</h3>
-                        <p class="feature-description">
-                            Após a correção, a IA te dá um **Guia de Revisão** indicando os tópicos de maior dificuldade.
+                        <h3 class="card-title">3. Feedback Focado</h3>
+                        <p class="card-description">
+                            Após a correção, a IA te dá um <strong>Guia de Revisão</strong> indicando os tópicos de maior dificuldade.
                         </p>
                     </div>
                 </div>
+
+                <div class="col-xl-3 col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card">
+                        <div class="icon-wrapper" style="background: rgba(233, 30, 99, 0.1); color: var(--tutor-color);">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <h3 class="card-title">4. Tutor AI</h3>
+                        <p class="card-description">
+                            Dúvidas? Converse com nosso <strong>Chatbot Especialista</strong> treinado no contexto exato do seu material.
+                        </p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <section id="architecture" class="section">
+    <section id="architecture" class="section bg-light-gradient" style="background: #f8f9fa;">
         <div class="container">
             <div class="section-header" data-aos="fade-up">
                 <h2 class="section-title">
@@ -296,34 +309,34 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
             <div class="row g-4">
                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
                     <div class="architecture-card">
-                        <div class="category-icon" style="color: var(--primary-color);">
+                        <div class="icon-wrapper" style="background: rgba(63, 81, 181, 0.1); color: var(--primary-color);">
                             <i class="bi bi-box-seam"></i>
                         </div>
-                        <h3 class="category-title mt-3">RabbitMQ: Fila de Tarefas Garantida</h3>
-                        <p class="category-description">
-                            O Flask envia o upload para o RabbitMQ, que garante que o **processamento da IA não será perdido** e será executado de forma confiável em segundo plano.
+                        <h3 class="card-title mt-2">RabbitMQ: Fila Garantida</h3>
+                        <p class="card-description">
+                            O Flask envia o upload para o RabbitMQ, garantindo que o <strong>processamento da IA não seja perdido</strong> e ocorra em background.
                         </p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
                     <div class="architecture-card">
-                        <div class="category-icon" style="color: var(--accent-color);">
+                        <div class="icon-wrapper" style="background: rgba(0, 188, 212, 0.1); color: var(--accent-dark);">
                             <i class="bi bi-cpu-fill"></i>
                         </div>
-                        <h3 class="category-title mt-3">LangChain: O Microsserviço de IA</h3>
-                        <p class="category-description">
-                            Um worker Python (consumidor do RabbitMQ) executa a lógica do **LangChain** e **desacopla o processamento** da sua aplicação web principal, evitando travamentos.
+                        <h3 class="card-title mt-2">LangChain: Worker IA</h3>
+                        <p class="card-description">
+                            Um worker Python consome a fila e executa a lógica do <strong>LangChain</strong>, desacoplando o processamento pesado da aplicação web.
                         </p>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
                     <div class="architecture-card">
-                        <div class="category-icon" style="color: var(--secondary-color);">
+                        <div class="icon-wrapper" style="background: rgba(124, 77, 255, 0.1); color: var(--secondary-color);">
                             <i class="bi bi-bell"></i>
                         </div>
-                        <h3 class="category-title mt-3">Kafka: Notificação em Tempo Real</h3>
-                        <p class="category-description">
-                            Após a conclusão da IA, o worker publica um evento no **Kafka**, que notifica o frontend sobre o **"Estudo Pronto"** em milissegundos, usando um *event stream*.
+                        <h3 class="card-title mt-2">Kafka: Notificação Real</h3>
+                        <p class="card-description">
+                            Ao finalizar, o worker publica um evento no <strong>Kafka</strong>, que notifica o frontend sobre o "Estudo Pronto" via <em>Event Stream</em>.
                         </p>
                     </div>
                 </div>
@@ -331,34 +344,28 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
         </div>
     </section>
 
-    <footer class="footer bg-dark">
+    <footer class="footer bg-dark pt-5 pb-4">
         <div class="container">
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <div class="footer-brand text-white">
+                    <div class="footer-brand text-white h4 mb-3">
                         <i class="bi bi-cpu-fill me-2"></i>Estuda AI
                     </div>
-                    <p class="footer-description text-white-50">
+                    <p class="text-white-50">
                         Revolucionando os estudos com inteligência artificial. Transforme sua rotina de aprendizado e alcance seus objetivos acadêmicos.
                     </p>
-                    <div class="footer-social">
-                        <a href="#" aria-label="Facebook" class="text-white">
-                            <i class="bi bi-facebook"></i>
-                        </a>
-                        <a href="#" aria-label="Instagram" class="text-white">
-                            <i class="bi bi-instagram"></i>
-                        </a>
-                        <a href="#" aria-label="Twitter" class="text-white">
-                            <i class="bi bi-twitter"></i>
-                        </a>
-                        <a href="#" aria-label="YouTube" class="text-white">
-                            <i class="bi bi-youtube"></i>
-                        </a>
+                    <div class="footer-social d-flex gap-3 mt-3">
+                        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-youtube"></i></a>
                     </div>
                 </div>
+            </div>
 
-            <div class="footer-bottom">
-                <p class="text-white-50">&copy; 2025 Estuda AI. Todos os direitos reservados. Desenvolvido com ❤️ para aprimorar o conhecimento.</p>
+            <hr class="border-secondary my-4">
+
+            <div class="footer-bottom text-center">
+                <p class="text-white-50 small mb-0">&copy; 2025 Estuda AI. Todos os direitos reservados. Desenvolvido com ❤️ para aprimorar o conhecimento.</p>
             </div>
         </div>
     </footer>
@@ -366,18 +373,17 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
 
 {% block scripts %}
 <script>
-    // Iniciar o AOS (Animações de entrada)
+    // Iniciar o AOS
     AOS.init({
         duration: 800,
         easing: 'ease-in-out',
         once: true,
-        offset: 100
+        offset: 50
     });
 
-    // Efeito do Navbar scroll (Muda cor ao rolar)
+    // Navbar Scroll Effect
     window.addEventListener('scroll', function() {
         const navbar = document.querySelector('.navbar');
-        // Verifica se a navbar existe para evitar erros no console
         if (navbar) {
             if (window.scrollY > 50) {
                 navbar.style.background = 'rgba(255, 255, 255, 0.98)';
@@ -389,58 +395,23 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
         }
     });
 
-    // Ancoragem de links suave (Para #features, #architecture, etc)
+    // Ancoragem suave
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
-            if (targetId === '#') return; // Ignora links vazios
-
+            if (targetId === '#') return;
             e.preventDefault();
             const target = document.querySelector(targetId);
             if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
     });
 
-    // Loading animation para botões de ação
-    document.querySelectorAll('.btn-gradient, .btn-outline-gradient, .btn-primary, .btn-light').forEach(button => {
-        button.addEventListener('click', function(e) {
-            // Aplica apenas se for link de navegação para criar conta ou novo estudo
-            if (this.tagName === 'A' && this.href && (this.href.includes('/createlogin') || this.href.includes('/novo-estudo'))) {
-                // Não previne o default imediatamente para deixar o link funcionar,
-                // ou usamos window.location se prevenir.
-
-                // Salva texto original
-                const originalText = this.innerHTML;
-                // Muda para carregando
-                this.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Carregando...';
-                this.style.pointerEvents = 'none'; // Evita duplo clique
-            }
-        });
-    });
-
-    // Efeito Parallax nos elementos flutuantes
-    window.addEventListener('scroll', function() {
-        const scrolled = window.pageYOffset;
-        const parallax = document.querySelectorAll('.floating-element');
-        const speed = 0.5;
-
-        parallax.forEach((element, index) => {
-            const yPos = -(scrolled * speed * (index + 1) * 0.3);
-            element.style.transform = `translateY(${yPos}px)`;
-        });
-    });
-
-    // --- LÓGICA DOS CONTADORES ---
-
+    // Animação de números (Counters)
     function animateCounter(element, target, duration = 2000) {
         let start = 0;
         const increment = target / (duration / 16);
-
         function updateCounter() {
             start += increment;
             if (start < target) {
@@ -453,22 +424,18 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
         updateCounter();
     }
 
-    // Trigger de contador quando a seção aparece na tela
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const statNumbers = entry.target.querySelectorAll('.hero-stat-number');
                 statNumbers.forEach(stat => {
                     const text = stat.textContent;
-
-                    if (text.includes('M+')) { // Caso Milhões
+                    if (text.includes('M+')) {
                         const num = parseInt(text.replace('M+', '')) * 1000000;
                         stat.textContent = '0';
                         animateCounter(stat, num);
-                        // Restaura o sufixo no final (opcional, ou ajusta na função)
                         setTimeout(() => { stat.textContent = (num / 1000000) + 'M+'; }, 2100);
-
-                    } else if (text.includes('%')) { // Caso Porcentagem
+                    } else if (text.includes('%')) {
                         const num = parseInt(text.replace('%', ''));
                         stat.textContent = '0%';
                         animateCounter(stat, num);
@@ -481,8 +448,6 @@ Estuda AI - Domine Seu Conhecimento com Inteligência
     }, { threshold: 0.5 });
 
     const heroStats = document.querySelector('.hero-stats');
-    if (heroStats) {
-        observer.observe(heroStats);
-    }
+    if (heroStats) observer.observe(heroStats);
 </script>
 {% endblock %}
