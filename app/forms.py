@@ -89,6 +89,7 @@ def usuario_choices():
     usuarios = Usuario.query.all()
     return usuarios
 
+
 class FormCriarUsuario(FlaskForm):
     nome = StringField('Nome', validators=[DataRequired(), Length(min=3, message="O nome deve ter pelo menos 3 caracteres.")])
     cpf = StringField('CPF', validators=[DataRequired()])
