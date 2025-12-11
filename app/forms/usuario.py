@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, BooleanField, SubmitField, HiddenField, SelectField, DateField, DecimalField
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, HiddenField, SelectField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
 from app.models import Usuario
 import re
@@ -72,9 +72,7 @@ class FormEditarUsuario(FlaskForm):
     cpf = StringField('CPF', validators=[DataRequired(), Length(max=14)])
     whatsapp = StringField('WhatsApp', validators=[DataRequired(), Length(max=15)])
     is_admin = SelectField('É Administrador?', choices=[('1', 'Sim'), ('0', 'Não')], coerce=int)
-
-    is_validated = BooleanField('Conta Validada')  # <-- novo campo aqui
-
+    is_validated = BooleanField('Conta Validada')
     submit = SubmitField('Salvar')
 
     def validate_email(self, email):

@@ -1,8 +1,6 @@
 from flask import render_template
 from flask_login import login_required, current_user
-
 import os
-
 from app import app
 from app.models import Estudo
 
@@ -20,17 +18,12 @@ def allowed_file(filename):
 def painel_usuario():
     todos_estudos = Estudo.query.filter_by(user_id=current_user.id) \
         .order_by(Estudo.data_criacao.desc()).all()
-
     estudos_prontos = [e for e in todos_estudos if e.status == 'pronto']
-
     estudos_concluidos = [e for e in estudos_prontos if e.foi_respondido]
-
     total_respondidos = len(estudos_concluidos)
-
     soma_notas = sum([e.aproveitamento for e in estudos_concluidos])
     score_medio = int(soma_notas / total_respondidos) if total_respondidos > 0 else 0
     estudos_pendentes = [e for e in estudos_prontos if not e.foi_respondido]
-
     return render_template(
         'user/painel_usuario.html',
         usuario=current_user,

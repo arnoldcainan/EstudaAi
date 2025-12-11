@@ -32,12 +32,8 @@ app.config['DEEPSEEK_ENDPOINT'] = os.getenv('DEEPSEEK_ENDPOINT', 'https://api.de
 app.config['ENABLE_AI_SELFTEST'] = os.getenv('ENABLE_AI_SELFTEST', 'False') == 'True'
 
 ###GOOGLE
-
 app.config['GA_TRACKING_ID'] = 'G-QQ23BG6WBV'
-
-
 app.config['API_KEY'] = os.getenv('API_KEY')
-
 
 app.config['UPLOAD_FOLDER'] = os.path.join(app.root_path, 'static', 'uploads')
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)

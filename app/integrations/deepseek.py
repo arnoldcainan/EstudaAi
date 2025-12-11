@@ -14,7 +14,6 @@ class DeepSeekLLM:
         """
         Adapta a chamada de string única do LangChain para o formato de mensagens da API.
         """
-        # --- CORREÇÃO: Garante que o prompt seja convertido para string pura ---
         if hasattr(prompt, "to_string"):
             prompt_text = prompt.to_string()
         elif not isinstance(prompt, str):
@@ -50,8 +49,6 @@ def chat(messages: list, model: str = "deepseek-chat", temperature: float = 0.7,
     endpoint = _cfg('DEEPSEEK_ENDPOINT', 'https://api.deepseek.com/v1/chat/completions')
     if not api_key:
         raise DeepSeekError("Serviço de IA não configurado.", detail="DEEPSEEK_API_KEY ausente")
-
-    # timeouts e limites configuráveis
     req_timeout = timeout or int(_cfg('AI_TIMEOUT_SECONDS', 90))
     max_tokens  = int(_cfg('AI_MAX_TOKENS', 1200))
 

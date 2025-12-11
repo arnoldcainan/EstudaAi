@@ -14,19 +14,15 @@ def validar_cpf(cpf_str):
     cpf = [int(char) for char in cpf_str if char.isdigit()]  # já deve vir limpo, mas garantimos
     if len(cpf) != 11 or len(set(cpf)) == 1:
         return False
-
     soma = sum(x * y for x, y in zip(cpf[:9], range(10, 1, -1)))
     d1 = (soma * 10 % 11) % 10
     if cpf[9] != d1:
         return False
-
     soma = sum(x * y for x, y in zip(cpf[:10], range(11, 1, -1)))
     d2 = (soma * 10 % 11) % 10
     if cpf[10] != d2:
         return False
-
     return True
-
 
 class FormCriarConta(FlaskForm):
     nome = StringField('Nome', validators=[DataRequired()])
@@ -55,17 +51,12 @@ class FormCriarConta(FlaskForm):
         if usuario:
             raise ValidationError('Este e-mail já está cadastrado')
 
-
-
-
-
 class FormLogin(FlaskForm):
     email = StringField('E-mail', validators=[DataRequired(), Email()])
     senha = PasswordField('Senha', validators=[DataRequired(), Length(6, 20)])
     lembrar_dados = BooleanField('Lembrar Dados de Acesso')
     captcha = StringField("Captcha", validators=[DataRequired()])
     botao_submit_login = SubmitField('Fazer Login')
-
 
 class FormSolicitarRecuperacao(FlaskForm):
     email = StringField('E-mail', validators=[DataRequired(), Email()])
@@ -76,7 +67,6 @@ class FormRedefinirSenha(FlaskForm):
     confirmacao_senha = PasswordField('Confirmar Nova Senha', validators=[DataRequired(), EqualTo('nova_senha')])
     submit = SubmitField('Redefinir Senha')
 
-
 class FormEditarUsuario(FlaskForm):
     usuario_id = HiddenField('ID do Usuário')  # Campo oculto para o ID
     nome = StringField('Nome', validators=[DataRequired(), Length(max=50)])
@@ -85,12 +75,10 @@ class FormEditarUsuario(FlaskForm):
     whatsapp = StringField('WhatsApp', validators=[DataRequired(), Length(max=15)])
     is_admin = SelectField('É Administrador?', choices=[('1', 'Sim'), ('0', 'Não')], coerce=int)
     submit = SubmitField('Salvar')
-
     def validate_email(self, email):
         usuario = Usuario.query.filter_by(email=email.data).first()
         if usuario and usuario.id != int(self.usuario_id.data):
             raise ValidationError('Este email já está cadastrado por outro usuário.')
-
     def validate_cpf(self, cpf):
         usuario = Usuario.query.filter_by(cpf=cpf.data).first()
         if usuario and usuario.id != int(self.usuario_id.data):
@@ -99,18 +87,14 @@ class FormEditarUsuario(FlaskForm):
 
 def usuario_choices():
     usuarios = Usuario.query.all()
-
     return usuarios
-
 
 class FormCriarUsuario(FlaskForm):
     nome = StringField('Nome', validators=[DataRequired(), Length(min=3, message="O nome deve ter pelo menos 3 caracteres.")])
     cpf = StringField('CPF', validators=[DataRequired()])
     whatsapp = StringField('Whatsapp', validators=[DataRequired()])
     email = StringField('Email', validators=[DataRequired(), Email()])
-
     botao_submit = SubmitField('Criar conta')
-
     def validate_cpf(self, field):
         cpf_limpo = re.sub(r'\D', '', field.data)
         field.data = cpf_limpo
@@ -119,7 +103,6 @@ class FormCriarUsuario(FlaskForm):
         usuario = Usuario.query.filter_by(cpf=cpf_limpo).first()
         if usuario:
             raise ValidationError('Este CPF já está cadastrado.')
-
     def validate_email(self, field):
         usuario = Usuario.query.filter_by(email=field.data).first()
         if usuario:

@@ -16,15 +16,13 @@ import os
 def admin_dashboard():
     total_usuarios = Usuario.query.count()
 
-    # --- NOVO: Estatísticas para o Dashboard ---
+    # --- Estatísticas para o Dashboard ---
     total_estudos = Estudo.query.count()
     total_interacoes = InteracaoIA.query.count()
-    # -------------------------------------------
-
     return render_template('admin/admin_dashboard.html',
                            total_usuarios=total_usuarios,
-                           total_estudos=total_estudos,  # Passando para o template
-                           total_interacoes=total_interacoes,  # Passando para o template
+                           total_estudos=total_estudos,
+                           total_interacoes=total_interacoes,
                            ai_selftest_enabled=app.config.get('ENABLE_AI_SELFTEST', False))
 
 @app.route("/create_user", methods=['GET', 'POST'])
@@ -127,16 +125,13 @@ def upload_file():
     if 'file' not in request.files:
         flash('Nenhum arquivo enviado', 'danger')
         return redirect(request.url)
-
     file = request.files['file']
     if file.filename == '':
         flash('Nenhum arquivo selecionado', 'danger')
         return redirect(request.url)
-
     filename = secure_filename(file.filename)
     file_path = os.path.join(app.root_path, 'static/Midia/fotos', filename)
     file.save(file_path)
-
     flash('Arquivo salvo com sucesso!', 'success')
     return redirect(url_for('admin_dashboard'))
 
@@ -145,27 +140,22 @@ def upload_file():
 @admin_required
 def ai_selftest():
     if not app.config.get('ENABLE_AI_SELFTEST', False):
-        return abort(404)  # oculta a existência da rota quando desativada
+        return abort(404)
     result = deepseek_healthcheck()
     return jsonify(result), 200
 
 
-# --- NOVAS ROTAS PARA MONITORAMENTO DE ESTUDOS ---
+# --- ROTAS PARA MONITORAMENTO DE ESTUDOS ---
 
 @app.route('/admin/estudos', methods=['GET'])
 @login_required
 @admin_required
 def admin_listar_estudos():
-    # Filtros opcionais
     usuario_id = request.args.get('user_id', type=int)
-
     query = Estudo.query.order_by(Estudo.data_criacao.desc())
-
     if usuario_id:
         query = query.filter_by(user_id=usuario_id)
-
-    estudos = query.limit(100).all()  # Limitando a 100 para não pesar
-
+    estudos = query.limit(100).all()
     return render_template('admin/admin_listar_estudos.html', estudos=estudos)
 
 
@@ -175,13 +165,8 @@ def admin_listar_estudos():
 def admin_visualizar_estudo(estudo_id):
     estudo = Estudo.query.get_or_404(estudo_id)
     usuario = Usuario.query.get(estudo.user_id)
-
-    # Carrega interações (chat)
     interacoes = estudo.interacoes.order_by(InteracaoIA.data_criacao.asc()).all()
-
-    # Carrega questões
     questoes = estudo.questoes.all()
-
     return render_template('admin/admin_visualizar_estudo.html',
                            estudo=estudo,
                            usuario=usuario,

@@ -27,7 +27,6 @@ def createlogin():
         )
         database.session.add(usuario)
         database.session.commit()
-
         flash('Conta criada com sucesso!.', 'info')
         return redirect(url_for('login'))
 
@@ -45,7 +44,6 @@ def esqueci_senha():
                 token = s.dumps(usuario.email, salt='recuperar-senha-salt')
                 link = url_for('resetar_senha', token=token, _external=True)
                 body_text = f"Olá, {usuario.nome}! Você solicitou a redefinição de senha. Clique no link para continuar: {link}"
-
                 msg = Message(
                     subject="Recuperação de Senha",
                     sender=app.config['MAIL_USERNAME'],
@@ -58,11 +56,8 @@ def esqueci_senha():
                 flash('Não foi possível enviar o e-mail. Tente novamente mais tarde.', 'danger')
         else:
             flash('Se o e-mail estiver cadastrado, você receberá as instruções por e-mail.', 'info')
-
         return redirect(url_for('home'))
-
     return render_template('esqueci-senha.html', form=form)
-
 
 @app.route('/resetar-senha/<token>', methods=["GET", "POST"])
 def resetar_senha(token):
@@ -71,7 +66,6 @@ def resetar_senha(token):
     except (SignatureExpired, BadSignature):
         flash('O link de recuperação é inválido ou expirou.', 'danger')
         return redirect(url_for('esqueci_senha'))
-
     form = FormRedefinirSenha()
     if form.validate_on_submit():
         usuario = Usuario.query.filter_by(email=email).first()
@@ -80,7 +74,6 @@ def resetar_senha(token):
             database.session.commit()
             flash('Sua senha foi atualizada com sucesso!', 'success')
             return redirect(url_for('login'))
-
     return render_template('resetar-senha.html', form=form, token=token)
 
 def converter_imagem_para_base64(file_storage):
@@ -90,7 +83,6 @@ def converter_imagem_para_base64(file_storage):
     """
     if not file_storage or file_storage.filename == '':
         return None
-
     try:
         imagem_bytes = file_storage.read()
         return base64.b64encode(imagem_bytes).decode('utf-8')

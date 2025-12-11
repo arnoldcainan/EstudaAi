@@ -7,7 +7,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue)
 ![Cloudflare R2](https://img.shields.io/badge/Storage-Cloudflare_R2-f38020)
 
-> **Status:** 🚀 Em Produção (Fase 2: Arquitetura Assíncrona e Escalável)
+> **Status:** Em Produção (Fase 2: Arquitetura Assíncrona e Escalável)
 >
 > **Demo:** [Acesse aqui](https://estudaaion-production.up.railway.app/)
 
@@ -15,13 +15,13 @@
 
 O **Estuda AI** é uma plataforma SaaS educacional projetada para transformar materiais de estudo passivos (PDFs, DOCX) em ferramentas de aprendizado ativo. Utilizamos **LLMs (Large Language Models)** orquestrados via **LangChain** para:
 
-1.  📄 **Sintetizar Conhecimento:** Gerar resumos didáticos e focados.
-2.  🧠 **Testar Fixação:** Criar Quizzes de Múltipla Escolha (QCM) personalizados baseados no conteúdo.
-3.  📊 **Feedback Inteligente:** Identificar lacunas de aprendizado instantaneamente.
+1.  **Sintetizar Conhecimento:** Gerar resumos didáticos e focados.
+2.  **Testar Fixação:** Criar Quizzes de Múltipla Escolha (QCM) personalizados baseados no conteúdo.
+3.  **Feedback Inteligente:** Identificar lacunas de aprendizado instantaneamente.
 
 ---
 
-## 🏗️ Arquitetura do Sistema (Cloud Native)
+## Arquitetura do Sistema (Cloud Native)
 
 Este projeto evoluiu de um monolito simples para uma **Arquitetura Orientada a Eventos**, garantindo escalabilidade e tolerância a falhas.
 

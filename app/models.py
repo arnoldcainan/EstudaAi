@@ -29,10 +29,7 @@ class Usuario(database.Model, UserMixin):
     is_admin = database.Column(database.Boolean, default=False)
     is_validated = database.Column(database.Boolean, default=False)
 
-
-
 ############ ESTUDOS
-
 class Estudo(database.Model):
     __tablename__ = 'estudos'
 
@@ -43,7 +40,6 @@ class Estudo(database.Model):
     resumo = database.Column(database.Text, nullable=False)
     status = database.Column(database.String(50), default='pronto', nullable=False)
     caminho_arquivo = database.Column(database.String(512), nullable=True)
-
     # Relações
     questoes = database.relationship("Questao", backref="estudo", lazy='dynamic', cascade="all, delete-orphan")
     usuario = database.relationship("Usuario")
@@ -64,7 +60,6 @@ class Estudo(database.Model):
         Verifica se o usuário já respondeu (baseado se há respostas salvas).
         Retorna True se houver pelo menos uma resposta salva.
         """
-        # Verifica se existe alguma questão com resposta_usuario preenchida
         return self.questoes.filter(Questao.resposta_usuario != None).count() > 0
 
     @property

@@ -11,34 +11,26 @@ from captcha.image import ImageCaptcha
 def login():
     if current_user.is_authenticated:
         return redirect(url_for('home'))
-
     form_login = FormLogin()
     next_page = request.args.get('next')
 
     if form_login.validate_on_submit() and 'botao_submit_login' in request.form:
         captcha_resposta = request.form.get("captcha").upper()
-
         if captcha_resposta != session.get("captcha_texto"):
             flash("CAPTCHA inválido. Tente novamente.", "danger")
             return redirect(url_for("login"))
-
         usuario = Usuario.query.filter_by(email=form_login.email.data.lower()).first()
-
         if usuario and bcrypt.check_password_hash(usuario.senha, form_login.senha.data):
             if not usuario.is_validated:
                 flash('Sua conta ainda não foi validada por um administrador.', 'warning')
                 return redirect(url_for('login'))
-
             login_user(usuario, remember=form_login.lembrar_dados.data)
-
             if not next_page or urlparse(next_page).netloc != '':
                 next_page = url_for('home')
-
             flash(f'Login realizado com sucesso! Bem-vindo, {usuario.nome}.', 'success')
             return redirect(next_page)
         else:
             flash('Email ou senha incorretos.', 'danger')
-
     return render_template('login.html', form_login=form_login, next=next_page)
 
 

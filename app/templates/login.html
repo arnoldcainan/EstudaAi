@@ -51,7 +51,6 @@
                     {{ form_login.lembrar_dados.label(class="form-check-label") }}
                     {{ form_login.lembrar_dados(class="form-check-input") }}
                 </div>
-                            <!-- CAPTCHA -->
                 <div class="form-group">
                     <img id="captcha-image" src="{{ url_for('gerar_captcha') }}" alt="CAPTCHA" style="margin-bottom: 10px;">
                     <button type="button" id="refresh-captcha" class="btn btn-secondary btn-sm">Atualizar CAPTCHA</button>
